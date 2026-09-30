@@ -1,6 +1,13 @@
 vim.g.barbar_auto_setup = false -- disable auto-setup
 local function wc()
-  if vim.bo.filetype == 'md' or vim.bo.filetype == 'text' or vim.bo.filetype == 'markdown' or vim.bo.filetype == 'org' or vim.bo.filetype == 'typst' then
+  if
+    vim.bo.filetype == 'md'
+    or vim.bo.filetype == 'text'
+    or vim.bo.filetype == 'markdown'
+    or vim.bo.filetype == 'org'
+    or vim.bo.filetype == 'typst'
+    or vim.bo.filetype == ''
+  then
     if vim.fn.wordcount().visual_words == 1 then
       return tostring(vim.fn.wordcount().visual_words) .. ' word'
     elseif not (vim.fn.wordcount().visual_words == nil) then
