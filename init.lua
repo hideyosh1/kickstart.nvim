@@ -884,6 +884,8 @@ end
 do
   -- [[ Formatting ]]
   vim.pack.add { gh 'stevearc/conform.nvim' }
+
+    local util = require 'conform.util'
   require('conform').setup {
     notify_on_error = false,
     format_on_save = function(bufnr) return { timeout_ms = 3000 } end,
@@ -915,7 +917,18 @@ do
       javascriptreact = { 'standardjs', 'prettier', 'prettierd', stop_after_first = true },
       typescript = { 'standardjs', 'prettier', 'prettierd', stop_after_first = true },
       typescriptreact = { 'standardjs', 'prettier', 'prettierd', stop_after_first = true },
+
+      ['_'] = { 'trim_whitespace' },
     },
+
+    formatters = {
+      standardjs = {
+        -- This can be a string or a function that returns a string.
+        -- When defining a new formatter, this is the only field that is required
+        command = util.from_node_modules 'semistandard', -- A list of strings, or a function that returns a list of strings
+      },
+    }
+
   }
 
   vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
