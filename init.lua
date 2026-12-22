@@ -769,8 +769,6 @@ do
       root_dir = function(_, on_dir) on_dir(vim.fn.expand '%:p:h') end,
     },
 
-    stylua = {}, -- Used to format Lua code
-
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
       on_init = function(client)
@@ -885,7 +883,7 @@ do
   -- [[ Formatting ]]
   vim.pack.add { gh 'stevearc/conform.nvim' }
 
-    local util = require 'conform.util'
+  local util = require 'conform.util'
   require('conform').setup {
     notify_on_error = false,
     format_on_save = function(bufnr) return { timeout_ms = 3000 } end,
@@ -897,6 +895,7 @@ do
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       python = { 'isort', 'black' },
+      lua = { 'stylua' },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       --
@@ -927,8 +926,7 @@ do
         -- When defining a new formatter, this is the only field that is required
         command = util.from_node_modules 'semistandard', -- A list of strings, or a function that returns a list of strings
       },
-    }
-
+    },
   }
 
   vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
